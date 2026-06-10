@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Luciole Cafe - Login &amp; Registration</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&amp;family=Playfair+Display:ital,wght@1,400&amp;family=Quicksand:wght@600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#c2e8ff",
+                        "primary-fixed": "#b6ebfe",
+                        "on-surface-variant": "#40484b",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#004b66",
+                        "surface-container": "#ddf1ff",
+                        "tertiary": "#003347",
+                        "on-primary-container": "#87bbce",
+                        "inverse-primary": "#9acee1",
+                        "surface-dim": "#bfdef4",
+                        "surface-container-high": "#d1ecff",
+                        "on-tertiary-fixed-variant": "#004d68",
+                        "on-secondary-container": "#436d57",
+                        "on-surface": "#001e2d",
+                        "surface-bright": "#f5faff",
+                        "primary-fixed-dim": "#9acee1",
+                        "on-primary": "#ffffff",
+                        "on-background": "#001e2d",
+                        "inverse-on-surface": "#e3f3ff",
+                        "primary-container": "#0f4c5c",
+                        "secondary-fixed-dim": "#a4d1b6",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#254f3a",
+                        "primary": "#003441",
+                        "tertiary-fixed-dim": "#84d0f8",
+                        "surface-variant": "#c8e7fd",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#bfedd1",
+                        "surface-container-highest": "#c8e7fd",
+                        "on-primary-fixed": "#001f28",
+                        "surface-container-low": "#e9f5ff",
+                        "on-tertiary-container": "#70bce4",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c0c8cb",
+                        "surface": "#f5faff",
+                        "on-primary-fixed-variant": "#114d5d",
+                        "on-error": "#ffffff",
+                        "outline": "#70787c",
+                        "on-tertiary-fixed": "#001e2c",
+                        "surface-tint": "#306576",
+                        "secondary-container": "#bfedd1",
+                        "inverse-surface": "#143444",
+                        "background": "#f5faff",
+                        "on-secondary-fixed": "#002113",
+                        "secondary": "#3d6751"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "48px",
+                        "container-max": "1200px",
+                        "stack-sm": "12px",
+                        "unit": "8px",
+                        "stack-md": "24px",
+                        "margin-desktop": "48px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "display-lg-mobile": ["Quicksand"],
+                        "display-lg": ["Quicksand"],
+                        "tagline-italic": ["Playfair Display"],
+                        "label-sm": ["DM Sans"],
+                        "body-lg": ["DM Sans"],
+                        "headline-md": ["Quicksand"],
+                        "body-md": ["DM Sans"]
+                    },
+                    "fontSize": {
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "tagline-italic": ["20px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-sm": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .soft-shadow {
+            box-shadow: 0px 10px 30px rgba(15, 76, 92, 0.08);
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col">
+    <!-- TopNavBar -->
+    <header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md">
+        <div
+            class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+            <a class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary dark:text-primary-fixed-dim"
+                href="#">
+                Luciole Cafe
+            </a>
+            <nav class="hidden md:flex gap-gutter">
+                <a class="text-on-surface-variant dark:text-on-surface-variant/80 hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200 font-label-sm text-label-sm opacity-80 hover:opacity-100"
+                    href="index.html">
+                    Kembali ke Home
+                </a>
+            </nav>
+            <button class="md:hidden text-primary">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+    </header>
+    <main class="flex-grow flex items-center justify-center pt-24 pb-12 px-margin-mobile md:px-margin-desktop">
+        <div class="max-w-container-max w-full grid grid-cols-1 lg:grid-cols-2 gap-gutter lg:gap-stack-lg items-center">
+            <!-- Left Panel (Hidden on Mobile) -->
+            <div class="hidden lg:flex flex-col gap-stack-md pr-12">
+                <div
+                    class="inline-flex items-center gap-2 bg-secondary-fixed text-primary px-3 py-1 rounded-full w-max">
+                    <span class="material-symbols-outlined text-[16px]">stars</span>
+                    <span class="font-label-sm text-label-sm uppercase tracking-wider">Digital Membership</span>
+                </div>
+                <h1 class="font-display-lg text-display-lg text-primary">
+                    Selamat datang kembali, <span
+                        class="font-tagline-italic text-tagline-italic text-primary-container">kawan.</span>
+                </h1>
+                <p class="font-body-lg text-body-lg text-on-surface-variant max-w-md">
+                    Masuk untuk melihat stamp koleksimu dan reward yang menanti.
+                </p>
+                <ul class="flex flex-col gap-4 mt-4">
+                    <li class="flex items-start gap-3">
+                        <span class="material-symbols-outlined icon-fill text-secondary mt-1">check_circle</span>
+                        <span class="font-body-md text-body-md text-on-surface-variant">Lacak stamp &amp; reward
+                            real-time</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="material-symbols-outlined icon-fill text-secondary mt-1">check_circle</span>
+                        <span class="font-body-md text-body-md text-on-surface-variant">Info flavor baru tiap 2
+                            hari</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="material-symbols-outlined icon-fill text-secondary mt-1">check_circle</span>
+                        <span class="font-body-md text-body-md text-on-surface-variant">Pre-order prioritas untuk
+                            member</span>
+                    </li>
+                </ul>
+            </div>
+            <!-- Right Panel (Card) -->
+            <div class="w-full max-w-md mx-auto">
+                <div class="bg-surface-container-lowest rounded-xl soft-shadow p-6 md:p-8">
+                    <div class="mb-8 text-center">
+                        <h2 class="font-headline-md text-headline-md text-primary mb-2" id="form-title">Masuk</h2>
+                        <p class="font-body-md text-body-md text-on-surface-variant" id="form-subtitle">Akses akun
+                            membership Luciole kamu</p>
+                    </div>
+                    <!-- Tabs -->
+                    <div class="flex p-1 bg-surface-container rounded-lg mb-8" id="auth-tabs">
+                        <button
+                            class="flex-1 py-2 font-label-sm text-label-sm rounded-md bg-primary-container text-on-primary shadow-sm transition-all"
+                            id="tab-login" onclick="switchTab('login')">
+                            Masuk
+                        </button>
+                        <button
+                            class="flex-1 py-2 font-label-sm text-label-sm rounded-md text-on-surface-variant hover:text-primary transition-all"
+                            id="tab-register" onclick="switchTab('register')">
+                            Daftar
+                        </button>
+                    </div>
+                    <div id="alert-box" style="display:none;" class="mb-4 px-4 py-3 rounded-lg text-sm font-medium"></div>
+                    <!-- Login Form -->
+                    <form class="flex flex-col gap-stack-sm" id="login-form">
+                        <div class="flex flex-col gap-2">
+                            <label class="font-label-sm text-label-sm text-on-surface" for="login-email">Email</label>
+                            <div class="relative">
+                                <span
+                                    class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">mail</span>
+                                <input
+                                    class="w-full pl-10 pr-4 py-3 rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all bg-surface"
+                                    id="login-email" placeholder="email@contoh.com" type="email" />
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <div class="flex justify-between items-center">
+                                <label class="font-label-sm text-label-sm text-on-surface"
+                                    for="login-password">Password</label>
+                                <a class="font-label-sm text-label-sm text-primary hover:underline" href="#">Lupa
+                                    password?</a>
+                            </div>
+                            <div class="relative">
+                                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">lock</span>
+                                <input class="w-full pl-10 pr-12 py-3 rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all bg-surface" id="login-password" placeholder="••••••••" type="password" />
+                                <button type="button" onclick="togglePassword('login-password', 'toggle-login-icon')" class="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-primary transition-colors">
+                                    <span class="material-symbols-outlined text-[20px]" id="toggle-login-icon">visibility</span>
+                                </button>
+                            </div>
+                        </div>
+                        <button
+                            class="mt-4 w-full bg-primary-container text-on-primary font-label-sm text-label-sm py-3 rounded-lg hover:bg-primary transition-all soft-shadow"
+                            type="button" id="login-btn" onclick="handleLogin()">
+                            Masuk
+                        </button>
+                        <div class="flex items-center gap-4 my-4">
+                            <div class="h-px bg-outline-variant flex-1"></div>
+                            <span class="font-label-sm text-label-sm text-outline">atau</span>
+                            <div class="h-px bg-outline-variant flex-1"></div>
+                        </div>
+                        <p class="text-center font-body-md text-body-md text-on-surface-variant">
+                            Belum punya akun? <a class="text-primary hover:underline font-medium" href="#"
+                                onclick="switchTab('register'); return false;">Daftar di sini</a>
+                        </p>
+                    </form>
+                    <!-- Registration Form (Hidden) -->
+                    <form class="hidden flex-col gap-stack-sm" id="register-form">
+                        <div class="flex flex-col gap-2">
+                            <label class="font-label-sm text-label-sm text-on-surface" for="reg-email">Email</label>
+                            <div class="relative">
+                                <span
+                                    class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">mail</span>
+                                <input
+                                    class="w-full pl-10 pr-4 py-3 rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all bg-surface"
+                                    id="reg-email" placeholder="email@contoh.com" type="email" />
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="font-label-sm text-label-sm text-on-surface"
+                                for="reg-password">Password</label>
+                            <div class="relative">
+                                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">lock</span>
+                                <input class="w-full pl-10 pr-12 py-3 rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all bg-surface" id="reg-password" placeholder="Minimal 8 karakter" type="password" />
+                                <button type="button" onclick="togglePassword('reg-password', 'toggle-reg-icon')" class="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-primary transition-colors">
+                                    <span class="material-symbols-outlined text-[20px]" id="toggle-reg-icon">visibility</span>
+                                </button>
+                            </div>
+                        </div>
+                        <button
+                            class="mt-4 w-full bg-primary-container text-on-primary font-label-sm text-label-sm py-3 rounded-lg hover:bg-primary transition-all soft-shadow"
+                            type="button" id="register-btn" onclick="handleRegister()">
+                            Daftar Sekarang
+                        </button>
+                        <div class="flex items-center gap-4 my-4">
+                            <div class="h-px bg-outline-variant flex-1"></div>
+                            <span class="font-label-sm text-label-sm text-outline">atau</span>
+                            <div class="h-px bg-outline-variant flex-1"></div>
+                        </div>
+                        <p class="text-center font-body-md text-body-md text-on-surface-variant">
+                            Sudah punya akun? <a class="text-primary hover:underline font-medium" href="#"
+                                onclick="switchTab('login'); return false;">Masuk di sini</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Footer -->
+    <footer class="w-full py-stack-lg bg-surface-container dark:bg-surface-container-highest">
+        <div
+            class="grid grid-cols-1 md:grid-cols-3 gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto text-center md:text-left">
+            <div class="flex flex-col gap-4">
+                <span class="font-display-lg text-display-lg-mobile text-primary dark:text-primary-fixed-dim">
+                    Luciole Cafe
+                </span>
+                <p class="font-body-md text-body-md text-on-surface-variant">
+                    © 2024 Luciole Cafe. All rights reserved.
+                </p>
+            </div>
+            <div class="flex flex-col gap-2">
+                <h4 class="font-headline-md text-headline-md text-primary">Links</h4>
+                <a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant/70 hover:text-primary dark:hover:text-primary-fixed transition-all"
+                    href="#">Contact Us</a>
+                <a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant/70 hover:text-primary dark:hover:text-primary-fixed transition-all"
+                    href="#">Our Location</a>
+                <a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant/70 hover:text-primary dark:hover:text-primary-fixed transition-all"
+                    href="#">Social Media</a>
+            </div>
+        </div>
+    </footer>
+    <script>
+        function togglePassword(inputId, iconId) {
+            const input = document.getElementById(inputId);
+            const icon = document.getElementById(iconId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.textContent = 'visibility_off';
+            } else {
+                input.type = 'password';
+                icon.textContent = 'visibility';
+            }
+        }
+
+        function switchTab(tab) {
+            const loginForm = document.getElementById('login-form');
+            const registerForm = document.getElementById('register-form');
+            const tabLogin = document.getElementById('tab-login');
+            const tabRegister = document.getElementById('tab-register');
+            const formTitle = document.getElementById('form-title');
+            const formSubtitle = document.getElementById('form-subtitle');
+
+            const activeClass = ['bg-primary-container', 'text-on-primary', 'shadow-sm'];
+            const inactiveClass = ['text-on-surface-variant', 'hover:text-primary'];
+
+            if (tab === 'login') {
+                loginForm.classList.remove('hidden');
+                loginForm.classList.add('flex');
+                registerForm.classList.add('hidden');
+                registerForm.classList.remove('flex');
+
+                tabLogin.classList.add(...activeClass);
+                tabLogin.classList.remove(...inactiveClass);
+                tabRegister.classList.remove(...activeClass);
+                tabRegister.classList.add(...inactiveClass);
+
+                formTitle.textContent = 'Masuk';
+                formSubtitle.textContent = 'Akses akun membership Luciole kamu';
+            } else {
+                registerForm.classList.remove('hidden');
+                registerForm.classList.add('flex');
+                loginForm.classList.add('hidden');
+                loginForm.classList.remove('flex');
+
+                tabRegister.classList.add(...activeClass);
+                tabRegister.classList.remove(...inactiveClass);
+                tabLogin.classList.remove(...activeClass);
+                tabLogin.classList.add(...inactiveClass);
+
+                formTitle.textContent = 'Daftar Membership';
+                formSubtitle.textContent = 'Mulai kumpulkan stamp & nikmati reward';
+            }
+        }
+    </script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged }
+            from "https://www.gstatic.com/firebasejs/12.14.0/firebase-auth.js";
+        import { getFirestore, doc, setDoc, serverTimestamp }
+            from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDLFK9Xs6eoHhwpR1FGIPd29o-1qJZGRXE",
+            authDomain: "luciolemembership.firebaseapp.com",
+            projectId: "luciolemembership",
+            storageBucket: "luciolemembership.firebasestorage.app",
+            messagingSenderId: "620158100816",
+            appId: "1:620158100816:web:dbb7025e292e7f396af855"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        const ADMIN_EMAILS = ["admin@luciole.id"];
+        let isProcessingAuth = false;
+
+        function showAlert(msg, type) {
+            const box = document.getElementById('alert-box');
+            box.textContent = msg;
+            box.style.display = msg ? 'block' : 'none';
+            box.style.background = type === 'error' ? '#ffdad6' : '#bfedd1';
+            box.style.color = type === 'error' ? '#93000a' : '#002113';
+        }
+
+        function setLoading(btnId, loading, originalText) {
+            const btn = document.getElementById(btnId);
+            if (!btn) return;
+            btn.disabled = loading;
+            btn.textContent = loading ? 'Memproses...' : originalText;
+            btn.style.opacity = loading ? '0.7' : '1';
+        }
+
+        window.handleLogin = async () => {
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value;
+            if (!email || !password) { showAlert('Email dan password wajib diisi.', 'error'); return; }
+            setLoading('login-btn', true, 'Masuk');
+            showAlert('', '');
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+            } catch (err) {
+                const msgs = {
+                    'auth/invalid-credential': 'Email atau password salah.',
+                    'auth/too-many-requests': 'Terlalu banyak percobaan. Coba lagi nanti.',
+                };
+                showAlert(msgs[err.code] || 'Terjadi kesalahan. Coba lagi.', 'error');
+                setLoading('login-btn', false, 'Masuk');
+            }
+        };
+
+        window.handleRegister = async () => {
+            const email = document.getElementById('reg-email').value.trim();
+            const password = document.getElementById('reg-password').value;
+            if (!email || !password) { showAlert('Semua field wajib diisi.', 'error'); return; }
+            setLoading('register-btn', true, 'Daftar Sekarang');
+            showAlert('', '');
+            isProcessingAuth = true;
+            try {
+                const cred = await createUserWithEmailAndPassword(auth, email, password);
+                await setDoc(doc(db, 'members', cred.user.uid), {
+                    email: email,
+                    stamp: 0,
+                    tier: 'Sparkler',
+                    profileComplete: false,
+                    tanggal_daftar: serverTimestamp(),
+                    uid: cred.user.uid
+                });
+                showAlert('Akun berhasil dibuat! Mengalihkan...', 'success');
+                setTimeout(() => { window.location.href = 'dashboard.html'; }, 800);
+            } catch (err) {
+                isProcessingAuth = false;
+                const msgs = {
+                    'auth/email-already-in-use': 'Email sudah terdaftar.',
+                    'auth/weak-password': 'Password minimal 6 karakter.',
+                    'auth/invalid-email': 'Format email tidak valid.',
+                };
+                showAlert(msgs[err.code] || 'Terjadi kesalahan. Coba lagi.', 'error');
+                setLoading('register-btn', false, 'Daftar Sekarang');
+            }
+        };
+
+        onAuthStateChanged(auth, (user) => {
+            if (isProcessingAuth) return;
+            if (user) {
+                const isAdmin = ADMIN_EMAILS.includes(user.email.toLowerCase());
+                showAlert('Berhasil masuk! Mengalihkan...', 'success');
+                setTimeout(() => {
+                    window.location.href = isAdmin ? 'admin.html' : 'dashboard.html';
+                }, 800);
+            }
+        });
+    </script>
+</body>
+
+</html>

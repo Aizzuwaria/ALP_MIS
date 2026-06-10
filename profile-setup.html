@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#003441',
+                        'primary-container': '#0F4C5C',
+                        'secondary-container': '#BFEDD1',
+                        'background': '#F5FAFF',
+                        'on-surface': '#001E2D',
+                        'on-surface-variant': '#40484b',
+                        'mint': '#A8D5BA'
+                    },
+                    fontFamily: {
+                        'headline': ['Quicksand', 'sans-serif'],
+                        'body': ['DM Sans', 'sans-serif'],
+                        'accent': ['Playfair Display', 'serif']
+                    },
+                    borderRadius: {
+                        'xl': '16px',
+                        '2xl': '24px',
+                    },
+                    boxShadow: {
+                        'modal': '0px 20px 50px rgba(15, 76, 92, 0.12)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            color: #0F4C5C;
+        }
+
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            cursor: pointer;
+            filter: invert(18%) sepia(85%) saturate(718%) hue-rotate(145deg) brightness(95%) contrast(105%);
+        }
+
+        /* Custom focus ring to match the design system */
+        input:focus {
+            outline: none;
+            border-color: #0F4C5C !important;
+            box-shadow: 0 0 0 1px #0F4C5C;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-200 flex items-center justify-center min-h-screen p-4">
+
+    <!-- Start: Profile Setup Modal -->
+    <div id="profile-setup-modal"
+        class="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 backdrop-blur-sm transition-opacity duration-300"
+        style="display: flex;">
+        <div
+            class="relative w-full max-w-[480px] bg-white rounded-2xl p-10 shadow-modal transform transition-all duration-300 scale-100 mx-4">
+
+            <!-- Close Button (Internal Logic Only) -->
+            <button onclick="document.getElementById('profile-setup-modal').style.display='none'"
+                class="absolute top-6 right-6 text-on-surface-variant hover:text-primary-container transition-colors">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+
+            <!-- Header Section -->
+            <div class="text-center mb-8">
+                <div class="flex justify-center mb-3">
+                    <div class="p-2 rounded-full bg-secondary-container/30">
+                        <span class="material-symbols-outlined !text-[32px]">auto_awesome</span>
+                    </div>
+                </div>
+                <p class="font-headline font-bold text-[14px] uppercase tracking-wider text-primary-container mb-1">
+                    Satu langkah lagi!
+                </p>
+                <h2 class="font-headline font-bold text-3xl text-on-surface mb-2">
+                    Lengkapi Profilmu
+                </h2>
+                <p class="font-body text-on-surface-variant text-base">
+                    Biar kami bisa menyapamu dengan benar 🌟
+                </p>
+            </div>
+
+            <hr class="border-secondary-container/30 mb-8">
+
+            <!-- Form Section -->
+            <form class="space-y-5" onsubmit="event.preventDefault();">
+                <div>
+                    <label for="full-name"
+                        class="block font-headline font-semibold text-sm text-on-surface mb-2 px-1">Nama Lengkap</label>
+                    <input type="text" id="full-name" placeholder="Nama kamu"
+                        class="w-full h-12 px-4 bg-white border border-mint rounded-lg font-body text-on-surface placeholder:text-on-surface-variant/50 transition-all focus:ring-0 focus:border-primary-container">
+                </div>
+
+                <div>
+                    <label for="whatsapp"
+                        class="block font-headline font-semibold text-sm text-on-surface mb-2 px-1">Nomor
+                        WhatsApp</label>
+                    <input type="tel" id="whatsapp" placeholder="08xxxxxxxxxx"
+                        class="w-full h-12 px-4 bg-white border border-mint rounded-lg font-body text-on-surface placeholder:text-on-surface-variant/50 transition-all focus:ring-0 focus:border-primary-container">
+                </div>
+
+                <div>
+                    <label for="birthdate"
+                        class="block font-headline font-semibold text-sm text-on-surface mb-2 px-1">Tanggal
+                        Lahir</label>
+                    <input type="date" id="birthdate"
+                        class="w-full h-12 px-4 bg-white border border-mint rounded-lg font-body text-on-surface transition-all focus:ring-0 focus:border-primary-container">
+                </div>
+
+                <div class="pt-2">
+                    <button type="submit"
+                        class="w-full h-12 bg-primary-container hover:bg-primary text-white font-headline font-bold rounded-lg shadow-lg shadow-primary-container/20 transition-all active:scale-[0.98]">
+                        Simpan & Mulai
+                    </button>
+                    <p class="text-center mt-4 font-body text-[12px] text-on-surface-variant/70 leading-relaxed">
+                        Data kamu aman dan hanya digunakan untuk membership Luciole.
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- End: Profile Setup Modal -->
+
+    <!-- Hint for the user: The modal is shown by default for preview. Set display: none to hide it. -->
+    <div
+        class="fixed bottom-4 left-4 p-3 bg-white/80 rounded-lg text-xs font-mono text-slate-500 shadow-sm pointer-events-none">
+        Component: #profile-setup-modal
+    </div>
+
+</body>
+
+</html>

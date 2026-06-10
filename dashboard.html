@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Member Dashboard - Luciole Cafe</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Quicksand:wght@300..700&amp;display=swap"
+        rel="stylesheet">
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Tailwind Config -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#e3f3ff",
+                        "surface-variant": "#c8e7fd",
+                        "background": "#f5faff",
+                        "tertiary-fixed": "#c2e8ff",
+                        "outline": "#70787c",
+                        "inverse-surface": "#143444",
+                        "on-tertiary-container": "#70bce4",
+                        "error": "#ba1a1a",
+                        "surface-container-highest": "#c8e7fd",
+                        "tertiary-fixed-dim": "#84d0f8",
+                        "surface": "#f5faff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-container": "#004b66",
+                        "secondary-fixed": "#bfedd1",
+                        "tertiary": "#003347",
+                        "on-tertiary-fixed": "#001e2c",
+                        "inverse-primary": "#9acee1",
+                        "primary-container": "#0f4c5c",
+                        "error-container": "#ffdad6",
+                        "primary-fixed": "#b6ebfe",
+                        "on-surface-variant": "#40484b",
+                        "on-primary-fixed-variant": "#114d5d",
+                        "on-secondary-fixed": "#002113",
+                        "surface-container-low": "#e9f5ff",
+                        "secondary-fixed-dim": "#a4d1b6",
+                        "on-background": "#001e2d",
+                        "secondary-container": "#bfedd1",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#004d68",
+                        "on-secondary-fixed-variant": "#254f3a",
+                        "on-error-container": "#93000a",
+                        "on-surface": "#001e2d",
+                        "surface-container": "#ddf1ff",
+                        "on-primary-fixed": "#001f28",
+                        "outline-variant": "#c0c8cb",
+                        "surface-container-high": "#d1ecff",
+                        "on-primary-container": "#87bbce",
+                        "surface-bright": "#f5faff",
+                        "secondary": "#3d6751",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#306576",
+                        "surface-dim": "#bfdef4",
+                        "primary-fixed-dim": "#9acee1",
+                        "on-secondary-container": "#436d57",
+                        "primary": "#003441"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "48px",
+                        "stack-lg": "48px",
+                        "container-max": "1200px",
+                        "stack-sm": "12px",
+                        "stack-md": "24px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Quicksand"],
+                        "body-lg": ["DM Sans"],
+                        "tagline-italic": ["Playfair Display"],
+                        "headline-md": ["Quicksand"],
+                        "display-lg-mobile": ["Quicksand"],
+                        "label-sm": ["DM Sans"],
+                        "body-md": ["DM Sans"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "tagline-italic": ["20px", { "lineHeight": "28px", "fontWeight": "400", "fontStyle": "italic" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "label-sm": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    },
+                    boxShadow: {
+                        'soft-ambient': '0px 10px 30px rgba(15, 76, 92, 0.08)',
+                        'primary-glow': '0px 10px 30px rgba(0, 52, 65, 0.2)',
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F8FBF9;
+        }
+
+        /* Overriding tailwind bg for specific level 0 */
+        .glass-nav {
+            background-color: rgba(245, 250, 255, 0.8);
+            backdrop-filter: blur(12px);
+        }
+
+        .card-surface {
+            background-color: #E0F2EF;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(180deg, #E0F2EF 0%, #F8FBF9 100%);
+        }
+
+        .membership-card-gradient {
+            background: linear-gradient(135deg, #003441 0%, #0F4C5C 100%);
+        }
+
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            cursor: pointer;
+            filter: invert(18%) sepia(85%) saturate(718%) hue-rotate(145deg) brightness(95%) contrast(105%);
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #0F4C5C !important;
+            box-shadow: 0 0 0 1px #0F4C5C;
+        }
+    </style>
+    <style>
+        /* ── Navbar copied from flavors.html ── */
+        .glass-nav { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .nav-link { position: relative; }
+        .nav-link::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; background: #003441; border-radius: 2px; transition: width 0.25s cubic-bezier(0.4,0,0.2,1); }
+        .nav-link:hover::after { width: 100%; }
+        .btn-primary { transition: transform 0.2s cubic-bezier(0.4,0,0.2,1), filter 0.2s cubic-bezier(0.4,0,0.2,1); }
+        .btn-primary:hover { transform: scale(1.03); filter: brightness(1.08); }
+        #mobile-menu { max-height: 0; overflow: hidden; transition: max-height 0.35s cubic-bezier(0.4,0,0.2,1); }
+        #mobile-menu.open { max-height: 400px; }
+    </style>
+</head>
+
+<body class="font-body-lg text-on-surface antialiased flex flex-col min-h-screen">
+    <!-- TopNavBar -->
+    <nav class="fixed top-0 w-full z-50 glass-nav bg-surface-bright/80 border-b border-surface-variant transition-all duration-300" id="main-nav">
+    <div class="flex justify-between items-center max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop h-20">
+      <!-- Logo -->
+      <a class="flex items-center gap-2" href="index.html">
+        <img src="luciole_logo_black.png" alt="Luciole" class="h-8 w-8 object-contain" />
+        <span style="font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 22px; color: #003441; letter-spacing: -0.01em;">Luciole</span>
+      </a>
+      <!-- Desktop links -->
+      <div class="hidden md:flex gap-8 items-center">
+        <a class="text-on-surface-variant font-medium font-body-md text-body-md hover:text-primary transition-colors duration-200 nav-link" href="index.html">Home</a>
+        <a class="text-on-surface-variant font-medium font-body-md text-body-md hover:text-primary transition-colors duration-200 nav-link" href="flavors.html">Flavors</a>
+        <a id="membership-nav-link" class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md text-body-md nav-link" href="membership.html">Membership</a>
+        <a class="text-on-surface-variant font-medium font-body-md text-body-md hover:text-primary transition-colors duration-200 nav-link" href="about.html">About</a>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="preorder.html" class="bg-primary-container text-on-primary-container px-6 py-2 rounded-[12px] font-label-sm text-label-sm font-semibold hover:bg-primary transition-colors hover:text-on-primary btn-primary hidden md:block">Order Now</a>
+        <!-- Hamburger -->
+        <button id="hamburger-btn" class="text-primary hover:text-secondary transition-colors md:hidden p-2" aria-label="Toggle menu" aria-expanded="false">
+          <span class="material-symbols-outlined" id="hamburger-icon">menu</span>
+        </button>
+        <a href="profile.html" id="profile-nav-btn" class="flex items-center gap-2 px-4 py-1.5 border border-primary text-primary rounded-lg font-label-sm text-label-sm hover:bg-primary/5 transition-colors duration-200 hidden md:flex">
+          <span class="material-symbols-outlined" style="font-size:18px;">account_circle</span>
+          <span id="user-greeting">Profil</span>
+        </a>
+      </div>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="md:hidden bg-surface-bright/95 border-t border-surface-variant px-margin-mobile">
+      <div class="flex flex-col gap-4 py-4">
+        <a class="text-on-surface-variant font-medium font-body-md text-body-md hover:text-primary" href="index.html">Home</a>
+        <a class="text-on-surface-variant font-medium font-body-md text-body-md hover:text-primary" href="flavors.html">Flavors</a>
+        <a id="membership-nav-link-mobile" class="text-primary font-bold font-body-md text-body-md" href="membership.html">Membership</a>
+        <a class="text-on-surface-variant font-medium font-body-md text-body-md hover:text-primary" href="about.html">About</a>
+        <a href="preorder.html" class="bg-primary-container text-white px-6 py-2 rounded-lg font-label-sm text-label-sm font-semibold text-center">Order Now</a>
+      </div>
+    </div>
+    </nav>
+    <!-- Main Content -->
+    <main class="flex-grow pt-24 pb-stack-lg">
+        <!-- Hero Section -->
+        <section class="hero-gradient pt-16 pb-24 px-margin-mobile md:px-margin-desktop rounded-b-3xl">
+            <div class="max-w-container-max mx-auto text-center space-y-4">
+                <h1
+                    class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary">
+                    Membership Card</h1>
+                <p class="font-tagline-italic text-tagline-italic text-on-surface-variant max-w-2xl mx-auto">Setiap
+                    pembelian membawamu lebih dekat ke reward.</p>
+            </div>
+        </section>
+        <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop -mt-16 space-y-stack-lg">
+            <!-- Digital Membership Card -->
+            <div
+                class="membership-card-gradient rounded-2xl p-8 shadow-primary-glow text-on-primary relative overflow-hidden group hover:-translate-y-1 transition-transform duration-300">
+                <!-- Decorative element -->
+                <div class="absolute -right-10 -top-10 w-40 h-40 bg-primary-fixed/10 rounded-full blur-2xl"></div>
+                <div class="absolute -left-10 -bottom-10 w-40 h-40 bg-secondary-fixed/10 rounded-full blur-2xl"></div>
+                <div class="relative z-10 flex flex-col md:flex-row justify-between h-full min-h-[200px]">
+                    <div class="flex flex-col justify-between space-y-8">
+                        <div class="flex items-center gap-2 opacity-80">
+                            <span class="material-symbols-outlined">reply</span>
+                            <span class="font-label-sm text-label-sm tracking-wider uppercase">Luciole Membership</span>
+                        </div>
+                        <div>
+                            <h2 id="member-name"
+                                class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg mb-2">
+                                Siti Azzuaria</h2>
+                            <span id="member-tier"
+                                class="inline-flex items-center gap-1 bg-secondary text-on-primary px-3 py-1 rounded-full font-label-sm text-label-sm border border-secondary/50">
+                                <span class="material-symbols-outlined text-[16px]">stars</span> Sparkler
+                            </span>
+                        </div>
+                        <div id="member-since" class="font-body-md text-body-md opacity-70">
+                            Member sejak 15 Juni 2024
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end justify-center mt-6 md:mt-0">
+                        <div class="text-right">
+                            <span
+                                class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg"><span
+                                    id="stamp-count">3</span><span class="text-on-primary/60">/10</span></span>
+                            <p class="font-label-sm text-label-sm uppercase tracking-wider opacity-80 mt-1">Stamps</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Dashboard Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+                <!-- Left Column: Stamps & Rewards -->
+                <div class="lg:col-span-2 space-y-stack-lg">
+                    <!-- Stamp Progress Section -->
+                    <div
+                        class="bg-surface-container-lowest rounded-xl p-6 shadow-soft-ambient border border-outline-variant/10">
+                        <h3 class="font-headline-md text-headline-md text-primary mb-6">Progres Stamp</h3>
+                        <!-- Progress Bar -->
+                        <div class="w-full bg-surface-variant rounded-full h-2.5 mb-8">
+                            <div id="progress-bar" class="bg-secondary h-2.5 rounded-full" style="width: 30%"></div>
+                        </div>
+                        <!-- Stamps Grid -->
+                        <div id="stamps-container" class="flex flex-wrap gap-4 justify-center md:justify-start mb-6">
+                            <!-- Filled Stamps -->
+                            <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center shadow-sm">
+                                <span class="material-symbols-outlined text-on-primary">check</span>
+                            </div>
+                            <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center shadow-sm">
+                                <span class="material-symbols-outlined text-on-primary">check</span>
+                            </div>
+                            <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center shadow-sm">
+                                <span class="material-symbols-outlined text-on-primary">check</span>
+                            </div>
+                            <!-- Empty Stamps -->
+                            <div
+                                class="w-12 h-12 rounded-full border-2 border-dashed border-outline-variant flex items-center justify-center">
+                            </div>
+                            <div
+                                class="w-12 h-12 rounded-full border-2 border-dashed border-outline-variant flex items-center justify-center">
+                            </div>
+                            <div
+                                class="w-12 h-12 rounded-full border-2 border-dashed border-outline-variant flex items-center justify-center">
+                            </div>
+                            <div
+                                class="w-12 h-12 rounded-full border-2 border-dashed border-outline-variant flex items-center justify-center">
+                            </div>
+                            <div
+                                class="w-12 h-12 rounded-full border-2 border-dashed border-outline-variant flex items-center justify-center">
+                            </div>
+                            <div
+                                class="w-12 h-12 rounded-full border-2 border-dashed border-outline-variant flex items-center justify-center">
+                            </div>
+                            <div
+                                class="w-12 h-12 rounded-full border-2 border-dashed border-primary/30 flex items-center justify-center bg-primary/5">
+                                <span class="material-symbols-outlined text-primary/40 text-sm">redeem</span>
+                            </div>
+                        </div>
+                        <p id="stamp-message"
+                            class="font-body-md text-body-md text-on-surface-variant text-center md:text-left">
+                            Kumpulkan <span class="font-bold text-primary">7 stamp lagi</span> untuk reward gratis!
+                        </p>
+                    </div>
+                    <!-- Rewards Section -->
+                    <div class="space-y-4">
+                        <h3 class="font-headline-md text-headline-md text-primary">Reward Tersedia</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- Card 1 -->
+                            <div id="reward-1"
+                                class="card-surface rounded-xl p-4 flex items-center gap-4 shadow-soft-ambient opacity-70 grayscale hover:grayscale-0 transition-all cursor-not-allowed">
+                                <div class="bg-surface-container-lowest p-3 rounded-lg shadow-sm">
+                                    <span class="material-symbols-outlined text-on-surface-variant">lock</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-body-md text-body-md font-bold text-primary">Free Topping</h4>
+                                    <p class="font-label-sm text-label-sm text-on-surface-variant">Butuh 5 Stamps</p>
+                                </div>
+                            </div>
+                            <!-- Card 2 -->
+                            <div id="reward-2"
+                                class="card-surface rounded-xl p-4 flex items-center gap-4 shadow-soft-ambient opacity-70 grayscale hover:grayscale-0 transition-all cursor-not-allowed">
+                                <div class="bg-surface-container-lowest p-3 rounded-lg shadow-sm">
+                                    <span class="material-symbols-outlined text-on-surface-variant">lock</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-body-md text-body-md font-bold text-primary">Free Dessert</h4>
+                                    <p class="font-label-sm text-label-sm text-on-surface-variant">Butuh 10 Stamps</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Right Column: Recent Activity -->
+                <div class="lg:col-span-1">
+                    <div
+                        class="bg-surface-container-lowest rounded-xl p-6 shadow-soft-ambient border border-outline-variant/10 h-full flex flex-col">
+                        <h3 class="font-headline-md text-headline-md text-primary mb-6">Aktivitas Terakhir</h3>
+                        <!-- Empty State -->
+                        <div class="flex-grow flex flex-col items-center justify-center text-center space-y-4 py-8">
+                            <div
+                                class="w-24 h-24 bg-surface-variant rounded-full flex items-center justify-center mb-2">
+                                <span class="material-symbols-outlined text-primary/50 text-4xl">history</span>
+                            </div>
+                            <p class="font-body-md text-body-md text-on-surface-variant">Belum ada aktivitas</p>
+                            <p class="font-label-sm text-label-sm text-on-surface-variant/70">Mulai transaksi untuk
+                                mengumpulkan stamp.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Footer -->
+    <footer class="w-full bg-surface-container-low dark:bg-surface-container-lowest mt-auto">
+        <div
+            class="flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop py-stack-lg max-w-container-max mx-auto gap-gutter">
+            <div class="font-display-lg-mobile text-display-lg-mobile text-primary">
+                Luciole Cafe
+            </div>
+            <div class="flex flex-wrap justify-center gap-6 font-body-md text-body-md text-on-surface-variant">
+                <a class="hover:text-primary transition-colors cursor-pointer" href="#">Membership Terms</a>
+                <a class="hover:text-primary transition-colors cursor-pointer" href="#">Privacy Policy</a>
+                <a class="hover:text-primary transition-colors cursor-pointer" href="#">Contact Us</a>
+                <a class="hover:text-primary transition-colors cursor-pointer" href="#">Locations</a>
+            </div>
+            <div class="font-body-md text-body-md text-on-surface-variant text-sm">
+                © 2024 Luciole Cafe. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut }
+            from "https://www.gstatic.com/firebasejs/12.14.0/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, serverTimestamp, updateDoc }
+            from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDLFK9Xs6eoHhwpR1FGIPd29o-1qJZGRXE",
+            authDomain: "luciolemembership.firebaseapp.com",
+            projectId: "luciolemembership",
+            storageBucket: "luciolemembership.firebasestorage.app",
+            messagingSenderId: "620158100816",
+            appId: "1:620158100816:web:dbb7025e292e7f396af855"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        function getTier(stamp) {
+            if (stamp >= 10) return 'Luciole Star';
+            if (stamp >= 5) return 'Glow';
+            return 'Sparkler';
+        }
+
+        function renderStamps(stamp) {
+            const container = document.getElementById('stamps-container');
+            if (!container) return;
+            container.innerHTML = '';
+            for (let i = 0; i < 10; i++) {
+                const div = document.createElement('div');
+                if (i < stamp) {
+                    div.className = 'w-12 h-12 rounded-full bg-primary flex items-center justify-center shadow-sm';
+                    div.innerHTML = '<span class="material-symbols-outlined text-on-primary">check</span>';
+                } else if (i === 9) {
+                    div.className = 'w-12 h-12 rounded-full border-2 border-dashed border-primary/30 flex items-center justify-center bg-primary/5';
+                    div.innerHTML = '<span class="material-symbols-outlined text-primary/40 text-sm">redeem</span>';
+                } else {
+                    div.className = 'w-12 h-12 rounded-full border-2 border-dashed border-outline-variant flex items-center justify-center';
+                }
+                container.appendChild(div);
+            }
+        }
+
+        function updateRewards(stamp) {
+            const r1 = document.getElementById('reward-1');
+            const r2 = document.getElementById('reward-2');
+            if (r1) {
+                if (stamp >= 5) { r1.classList.remove('opacity-70', 'grayscale', 'cursor-not-allowed'); }
+                else { r1.classList.add('opacity-70', 'grayscale', 'cursor-not-allowed'); }
+            }
+            if (r2) {
+                if (stamp >= 10) { r2.classList.remove('opacity-70', 'grayscale', 'cursor-not-allowed'); }
+                else { r2.classList.add('opacity-70', 'grayscale', 'cursor-not-allowed'); }
+            }
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) { window.location.href = 'login.html'; return; }
+
+            // Load data dari Firestore - retry sampai 3x biar ga loop
+            let snap = null;
+            for (let i = 0; i < 3; i++) {
+              snap = await getDoc(doc(db, 'members', user.uid));
+              if (snap.exists()) break;
+              await new Promise(r => setTimeout(r, 1000)); // tunggu 1 detik
+            }
+            // Kalau masih ga ada setelah 3x, buat dokumen default
+            if (!snap || !snap.exists()) {
+              await setDoc(doc(db, 'members', user.uid), {
+                nama: user.email.split('@')[0],
+                whatsapp: '-',
+                email: user.email,
+                stamp: 0,
+                tier: 'Sparkler',
+                tanggal_daftar: serverTimestamp(),
+                uid: user.uid
+              });
+              snap = await getDoc(doc(db, 'members', user.uid));
+            }
+
+            const data = snap.data();
+            const stamp = data.stamp || 0;
+            const nama = data.nama || 'Member';
+            const tier = getTier(stamp);
+            const joinDate = data.tanggal_daftar?.toDate?.()
+                ? new Date(data.tanggal_daftar.toDate()).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })
+                : '-';
+
+            // Update UI
+            const greet = document.getElementById('user-greeting');
+            if (greet) greet.textContent = `Halo, ${nama.split(' ')[0]} 👋`;
+
+            const memberName = document.getElementById('member-name');
+            if (memberName) memberName.textContent = nama;
+
+            const memberTier = document.getElementById('member-tier');
+            if (memberTier) memberTier.innerHTML = `<span class="material-symbols-outlined text-[16px]">stars</span> ${tier}`;
+
+            const memberSince = document.getElementById('member-since');
+            if (memberSince) memberSince.textContent = `Member sejak ${joinDate}`;
+
+            const stampCount = document.getElementById('stamp-count');
+            if (stampCount) stampCount.textContent = stamp;
+
+            const progressBar = document.getElementById('progress-bar');
+            if (progressBar) progressBar.style.width = `${(stamp / 10) * 100}%`;
+
+            const stampMsg = document.getElementById('stamp-message');
+            if (stampMsg) {
+                const sisa = 10 - stamp;
+                stampMsg.innerHTML = sisa > 0
+                    ? `Kumpulkan <span class="font-bold text-primary">${sisa} stamp lagi</span> untuk reward gratis!`
+                    : `<span class="font-bold text-primary">Selamat! Kamu sudah bisa redeem reward! 🎉</span>`;
+            }
+
+            renderStamps(stamp);
+            updateRewards(stamp);
+            checkProfileComplete(user);
+        });
+
+        // Logout
+        document.getElementById('logout-btn')?.addEventListener('click', async () => {
+            await signOut(auth);
+            window.location.href = 'index.html';
+        });
+
+        // Show profile setup modal if profileComplete is false
+        async function checkProfileComplete(user) {
+          const snap = await getDoc(doc(db, 'members', user.uid));
+          if (snap.exists() && !snap.data().profileComplete) {
+            // Pre-fill fields if data already exists
+            const data = snap.data();
+            if (data.nama) document.getElementById('full-name').value = data.nama;
+            if (data.whatsapp) document.getElementById('whatsapp').value = data.whatsapp;
+            // Show modal
+            document.getElementById('profile-setup-modal').style.display = 'flex';
+          }
+        }
+
+        // Handle profile setup form submit
+        document.getElementById('profile-setup-submit')?.addEventListener('click', async (e) => {
+          e.preventDefault();
+          const auth = getAuth();
+          const user = auth.currentUser;
+          if (!user) return;
+
+          const nama = document.getElementById('full-name').value.trim();
+          const wa = document.getElementById('whatsapp').value.trim();
+          const lahir = document.getElementById('birthdate').value;
+
+          if (!nama || !wa || !lahir) {
+            alert('Semua field wajib diisi!');
+            return;
+          }
+
+          const btn = document.getElementById('profile-setup-submit');
+          btn.disabled = true;
+          btn.textContent = 'Menyimpan...';
+
+          try {
+            await updateDoc(doc(db, 'members', user.uid), {
+              nama: nama,
+              whatsapp: wa,
+              tanggal_lahir: lahir,
+              profileComplete: true
+            });
+            document.getElementById('profile-setup-modal').style.display = 'none';
+            // Update greeting
+            const greet = document.getElementById('user-greeting');
+            if (greet) greet.textContent = `Halo, ${nama.split(' ')[0]} 👋`;
+            const memberName = document.getElementById('member-name');
+            if (memberName) memberName.textContent = nama;
+          } catch (err) {
+            alert('Gagal menyimpan. Coba lagi.');
+            btn.disabled = false;
+            btn.textContent = 'Simpan & Mulai';
+          }
+        });
+    </script>
+
+    <!-- Start: Profile Setup Modal -->
+    <div id="profile-setup-modal"
+        class="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 backdrop-blur-sm transition-opacity duration-300"
+        style="display: none;">
+        <div
+            class="relative w-full max-w-[480px] bg-white rounded-2xl p-10 shadow-modal transform transition-all duration-300 scale-100 mx-4">
+
+            <!-- Close Button (Internal Logic Only) -->
+            <button onclick="document.getElementById('profile-setup-modal').style.display='none'"
+                class="absolute top-6 right-6 text-on-surface-variant hover:text-primary-container transition-colors">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+
+            <!-- Header Section -->
+            <div class="text-center mb-8">
+                <div class="flex justify-center mb-3">
+                    <div class="p-2 rounded-full bg-secondary-container/30">
+                        <span class="material-symbols-outlined !text-[32px]">auto_awesome</span>
+                    </div>
+                </div>
+                <p class="font-headline font-bold text-[14px] uppercase tracking-wider text-primary-container mb-1">
+                    Satu langkah lagi!
+                </p>
+                <h2 class="font-headline font-bold text-3xl text-on-surface mb-2">
+                    Lengkapi Profilmu
+                </h2>
+                <p class="font-body text-on-surface-variant text-base">
+                    Biar kami bisa menyapamu dengan benar 🌟
+                </p>
+            </div>
+
+            <hr class="border-secondary-container/30 mb-8">
+
+            <!-- Form Section -->
+            <form class="space-y-5" onsubmit="event.preventDefault();">
+                <div>
+                    <label for="full-name"
+                        class="block font-headline font-semibold text-sm text-on-surface mb-2 px-1">Nama Lengkap</label>
+                    <input type="text" id="full-name" placeholder="Nama kamu"
+                        class="w-full h-12 px-4 bg-white border border-mint rounded-lg font-body text-on-surface placeholder:text-on-surface-variant/50 transition-all focus:ring-0 focus:border-primary-container">
+                </div>
+
+                <div>
+                    <label for="whatsapp"
+                        class="block font-headline font-semibold text-sm text-on-surface mb-2 px-1">Nomor
+                        WhatsApp</label>
+                    <input type="tel" id="whatsapp" placeholder="08xxxxxxxxxx"
+                        class="w-full h-12 px-4 bg-white border border-mint rounded-lg font-body text-on-surface placeholder:text-on-surface-variant/50 transition-all focus:ring-0 focus:border-primary-container">
+                </div>
+
+                <div>
+                    <label for="birthdate"
+                        class="block font-headline font-semibold text-sm text-on-surface mb-2 px-1">Tanggal
+                        Lahir</label>
+                    <input type="date" id="birthdate"
+                        class="w-full h-12 px-4 bg-white border border-mint rounded-lg font-body text-on-surface transition-all focus:ring-0 focus:border-primary-container">
+                </div>
+
+                <div class="pt-2">
+                    <button type="submit" id="profile-setup-submit"
+                        class="w-full h-12 bg-primary-container hover:bg-primary text-white font-headline font-bold rounded-lg shadow-lg shadow-primary-container/20 transition-all active:scale-[0.98]">
+                        Simpan & Mulai
+                    </button>
+                    <p class="text-center mt-4 font-body text-[12px] text-on-surface-variant/70 leading-relaxed">
+                        Data kamu aman dan hanya digunakan untuk membership Luciole.
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- End: Profile Setup Modal -->
+<script>
+    // ── Hamburger menu from flavors.html ──
+    const hamburgerBtn = document.getElementById('hamburger-btn');
+    const mobileMenu   = document.getElementById('mobile-menu');
+    const hamburgerIcon = document.getElementById('hamburger-icon');
+    if (hamburgerBtn && mobileMenu && hamburgerIcon) {
+        hamburgerBtn.addEventListener('click', () => {
+            const isOpen = mobileMenu.classList.toggle('open');
+            hamburgerIcon.textContent = isOpen ? 'close' : 'menu';
+            hamburgerBtn.setAttribute('aria-expanded', isOpen);
+        });
+    }
+</script>
+</body>
+
+</html>

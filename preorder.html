@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pre-order - Luciole</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:ital,wght@0,400;1,400;1,700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#f5faff",
+                    "tertiary-fixed-dim": "#84d0f8",
+                    "surface-container-low": "#e9f5ff",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-container": "#87bbce",
+                    "background": "#f5faff",
+                    "on-secondary-fixed-variant": "#254f3a",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-container": "#70bce4",
+                    "on-surface": "#001e2d",
+                    "on-tertiary-fixed": "#001e2c",
+                    "primary-container": "#0f4c5c",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#004d68",
+                    "primary-fixed-dim": "#9acee1",
+                    "surface-variant": "#c8e7fd",
+                    "surface-container-highest": "#c8e7fd",
+                    "tertiary-fixed": "#c2e8ff",
+                    "primary": "#003441",
+                    "tertiary": "#003347",
+                    "inverse-primary": "#9acee1",
+                    "secondary": "#3d6751",
+                    "error": "#ba1a1a",
+                    "surface-container": "#ddf1ff",
+                    "on-primary": "#ffffff",
+                    "surface-dim": "#bfdef4",
+                    "primary-fixed": "#b6ebfe",
+                    "secondary-fixed": "#bfedd1",
+                    "on-surface-variant": "#40484b",
+                    "outline": "#70787c",
+                    "on-secondary-fixed": "#002113",
+                    "on-secondary-container": "#436d57",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-surface": "#143444",
+                    "surface-container-high": "#d1ecff",
+                    "surface": "#f5faff",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed": "#001f28",
+                    "tertiary-container": "#004b66",
+                    "outline-variant": "#c0c8cb",
+                    "error-container": "#ffdad6",
+                    "on-background": "#001e2d",
+                    "secondary-fixed-dim": "#a4d1b6",
+                    "surface-tint": "#306576",
+                    "on-primary-fixed-variant": "#114d5d",
+                    "secondary-container": "#bfedd1",
+                    "inverse-on-surface": "#e3f3ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "margin-desktop": "48px",
+                    "margin-mobile": "16px",
+                    "unit": "8px",
+                    "container-max": "1200px",
+                    "stack-md": "24px",
+                    "stack-sm": "12px",
+                    "stack-lg": "48px"
+            },
+            "fontFamily": {
+                    "label-sm": ["DM Sans"],
+                    "body-lg": ["DM Sans"],
+                    "tagline-italic": ["Playfair Display"],
+                    "display-lg": ["Quicksand"],
+                    "headline-md": ["Quicksand"],
+                    "display-lg-mobile": ["Quicksand"],
+                    "body-md": ["DM Sans"]
+            },
+            "fontSize": {
+                    "label-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "tagline-italic": ["20px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        }
+      }
+    </script>
+<style>
+        /* ── Card hover lift ── */
+        .hover-lift {
+            transition: transform 0.25s cubic-bezier(0.4,0,0.2,1), box-shadow 0.25s cubic-bezier(0.4,0,0.2,1);
+        }
+        .hover-lift:hover {
+            transform: translateY(-6px);
+            box-shadow: 0px 14px 36px rgba(15, 76, 92, 0.13);
+        }
+
+        /* ── Nav underline ── */
+        .nav-link { position: relative; }
+        .nav-link::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; background: #003441; border-radius: 2px; transition: width 0.25s cubic-bezier(0.4,0,0.2,1); }
+        .nav-link:hover::after { width: 100%; }
+
+        /* ── Button scale ── */
+        .btn-primary { transition: transform 0.2s cubic-bezier(0.4,0,0.2,1), filter 0.2s cubic-bezier(0.4,0,0.2,1); }
+        .btn-primary:hover { transform: scale(1.03); filter: brightness(1.08); }
+
+        /* ── Add to Order success flash ── */
+        @keyframes addFlash {
+            0%   { background-color: #0f4c5c; }
+            40%  { background-color: #22c55e; }
+            100% { background-color: #0f4c5c; }
+        }
+        .add-flash { animation: addFlash 0.7s cubic-bezier(0.4,0,0.2,1); }
+
+        /* ── WhatsApp pulse ── */
+        @keyframes waPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(61,103,81,0.35); }
+            50%       { box-shadow: 0 0 0 10px rgba(61,103,81,0); }
+        }
+        #wa-btn:hover { animation: waPulse 1.2s ease-out infinite; }
+
+        /* ── Scroll reveal ── */
+        .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s cubic-bezier(0.4,0,0.2,1), transform 0.6s cubic-bezier(0.4,0,0.2,1); }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* ── Mobile menu ── */
+        #mobile-menu { max-height: 0; overflow: hidden; transition: max-height 0.35s cubic-bezier(0.4,0,0.2,1); }
+        #mobile-menu.open { max-height: 400px; }
+
+        /* ── Order summary item transition ── */
+        .order-item { transition: all 0.3s cubic-bezier(0.4,0,0.2,1); }
+
+        /* ── Explicit font overrides ── */
+        body, p, span, a, button, input, textarea {
+            font-family: 'DM Sans', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6, .font-headline-md, .font-display-lg {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+        }
+        .font-tagline-italic, em, blockquote {
+            font-family: 'Playfair Display', italic;
+        }
+        nav a, nav span, nav button {
+            font-family: 'DM Sans', sans-serif;
+        }
+    </style>
+    <style>
+        /* ── Navbar copied from flavors.html ── */
+        .glass-nav { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .nav-link { position: relative; }
+        .nav-link::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; background: #003441; border-radius: 2px; transition: width 0.25s cubic-bezier(0.4,0,0.2,1); }
+        .nav-link:hover::after { width: 100%; }
+        .btn-primary { transition: transform 0.2s cubic-bezier(0.4,0,0.2,1), filter 0.2s cubic-bezier(0.4,0,0.2,1); }
+        .btn-primary:hover { transform: scale(1.03); filter: brightness(1.08); }
+        #mobile-menu { max-height: 0; overflow: hidden; transition: max-height 0.35s cubic-bezier(0.4,0,0.2,1); }
+        #mobile-menu.open { max-height: 400px; }
+    </style>
+</head>
+<body class="bg-surface-bright text-on-surface antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 glass-nav bg-surface-bright/80 border-b border-surface-variant transition-all duration-300" id="main-nav">
+<div class="flex justify-between items-center max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop h-20">
+  <!-- Logo -->
+  <a class="flex items-center gap-2" href="index.html">
+    <img src="luciole_logo_black.png" alt="Luciole" class="h-8 w-8 object-contain" />
+    <span style="font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 22px; color: #003441; letter-spacing: -0.01em;">Luciole</span>
+  </a>
+  <!-- Desktop links -->
+  <div class="hidden md:flex gap-8 items-center">
+    <a class="text-on-surface-variant font-medium font-body-md text-body-md hover:text-primary transition-colors duration-200 nav-link" href="index.html">Home</a>
+    <a class="text-on-surface-variant font-medium font-body-md text-body-md hover:text-primary transition-colors duration-200 nav-link" href="flavors.html">Flavors</a>
+    <a id="membership-nav-link" class="text-on-surface-variant font-medium font-body-md text-body-md hover:text-primary transition-colors duration-200 nav-link" href="membership.html">Membership</a>
+    <a class="text-on-surface-variant font-medium font-body-md text-body-md hover:text-primary transition-colors duration-200 nav-link" href="about.html">About</a>
+  </div>
+  <div class="flex items-center gap-4">
+    <a href="preorder.html" class="bg-primary-container text-on-primary-container px-6 py-2 rounded-[12px] font-label-sm text-label-sm font-semibold hover:bg-primary transition-colors hover:text-on-primary btn-primary hidden md:block">Order Now</a>
+    <!-- Hamburger -->
+    <button id="hamburger-btn" class="text-primary hover:text-secondary transition-colors md:hidden p-2" aria-label="Toggle menu" aria-expanded="false">
+      <span class="material-symbols-outlined" id="hamburger-icon">menu</span>
+    </button>
+    <a href="login.html" id="profile-nav-btn" class="flex items-center gap-2 px-4 py-1.5 border border-primary text-primary rounded-lg font-label-sm text-label-sm hover:bg-primary/5 transition-colors duration-200 hidden md:flex">
+      <span class="material-symbols-outlined" style="font-size:18px;">account_circle</span>
+      <span id="user-greeting">Masuk</span>
+    </a>
+  </div>
+</div>
+<!-- Mobile menu -->
+<div id="mobile-menu" class="md:hidden bg-surface-bright/95 border-t border-surface-variant px-margin-mobile">
+  <div class="flex flex-col gap-4 py-4">
+    <a class="text-on-surface-variant font-medium font-body-md text-body-md hover:text-primary" href="index.html">Home</a>
+    <a class="text-on-surface-variant font-medium font-body-md text-body-md hover:text-primary" href="flavors.html">Flavors</a>
+    <a id="membership-nav-link-mobile" class="text-on-surface-variant font-medium font-body-md text-body-md hover:text-primary" href="membership.html">Membership</a>
+    <a class="text-on-surface-variant font-medium font-body-md text-body-md hover:text-primary" href="about.html">About</a>
+    <a href="preorder.html" class="bg-primary-container text-on-primary-container px-6 py-3 rounded-xl font-label-sm text-label-sm font-semibold text-center btn-primary">Order Now</a>
+  </div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-[100px] pb-stack-lg max-w-[1200px] mx-auto w-full px-margin-mobile md:px-margin-desktop">
+<!-- Info Banner -->
+<div class="bg-surface-container rounded-xl p-4 mb-stack-lg flex items-center justify-center gap-2 text-primary font-body-md text-body-md border border-primary-fixed-dim/30 reveal">
+  <span class="material-symbols-outlined">info</span>
+  <span>Pre-order H-1, pickup di Cornell Walk No. 3</span>
+</div>
+<!-- Header Section -->
+<div class="mb-stack-lg reveal" style="transition-delay:0.05s;">
+  <h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-2">Pre-order Brownies &amp; Bakery</h1>
+  <p class="font-tagline-italic text-tagline-italic text-on-surface-variant">Pesan sekarang, ambil besok.</p>
+</div>
+<!-- Split Layout: Product Grid + Sticky Sidebar -->
+<div class="flex flex-col lg:flex-row gap-gutter relative items-start">
+  <!-- Left Pane: Product Grid -->
+  <div class="w-full lg:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-stack-md">
+
+    <!-- Product Card 1 -->
+    <div class="bg-surface-container-lowest rounded-xl p-4 hover-lift flex flex-col h-full border border-surface-container-low reveal" style="transition-delay:0s;"
+         data-id="1" data-name="Signature Fudgy Brownie" data-price="25000">
+      <div class="aspect-square w-full rounded-lg bg-surface-container-low mb-4 overflow-hidden relative">
+        <img alt="Fudgy Brownie" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB19FPnyuMG9aiCoEAexnig_lREoHKRcml1kj2ASqDrscfhKbCNsBrnL1z2KXO-ZYYqnzGSqMZTAMC0OyzThlvRObDrd985N3D4IcEWbbntE1X8RGdZuMKo2fvSR7Gw7znUVkobyBinHmzTcDfF32c2nCuOSTVHWSGZN7C6NXsr9-Ua04fQJLAlbGH-lucQsknKsnlxA9IufgOk_0NAMmzkX2HlKWPHPjvaPTC1UMcONt1DntgNfy1L5kfCq6dN-lc_6DFuKIsvd6AL"/>
+        <span class="absolute top-2 left-2 bg-secondary-container text-primary px-2 py-1 rounded-full font-label-sm text-label-sm border border-secondary">Best Seller</span>
+      </div>
+      <div class="flex flex-col flex-grow">
+        <h3 class="font-headline-md text-headline-md text-on-surface mb-1 text-lg">Signature Fudgy Brownie</h3>
+        <p class="font-body-md text-body-md text-primary font-medium mb-4">Rp 25.000</p>
+        <div class="mt-auto flex items-center justify-between gap-4">
+          <div class="flex items-center bg-surface-container rounded-xl border border-surface-variant overflow-hidden h-10">
+            <button class="qty-btn w-10 h-full flex items-center justify-center text-primary hover:bg-surface-variant transition-colors" data-action="minus" data-id="1">
+              <span class="material-symbols-outlined text-sm">remove</span>
+            </button>
+            <span class="qty-display w-8 text-center font-body-md text-body-md text-on-surface font-medium" data-id="1">1</span>
+            <button class="qty-btn w-10 h-full flex items-center justify-center text-primary hover:bg-surface-variant transition-colors" data-action="plus" data-id="1">
+              <span class="material-symbols-outlined text-sm">add</span>
+            </button>
+          </div>
+          <button class="add-btn flex-grow bg-primary-container text-on-primary h-10 rounded-xl font-body-md text-body-md font-medium btn-primary flex items-center justify-center gap-2" data-id="1">
+            <span class="material-symbols-outlined text-[18px]">shopping_bag</span>
+            Add
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Card 2 -->
+    <div class="bg-surface-container-lowest rounded-xl p-4 hover-lift flex flex-col h-full border border-surface-container-low reveal" style="transition-delay:0.1s;"
+         data-id="2" data-name="Sea Salt Caramel Brownie" data-price="28000">
+      <div class="aspect-square w-full rounded-lg bg-surface-container-low mb-4 overflow-hidden relative">
+        <img alt="Sea Salt Caramel Brownie" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDp5E-7-SGrVbwgj_w0EJb323IMiyG4XMjhttKG3uTeoFphYnppIBRgAjups_KnvvqIeBP4zlUzByYU8z8X_uNZijq4mOm0fYSKoeWh5cNEmtw9cbqpk4lBXmj8IyCglEWtQHuFv1MnTX3jacDLHgYGNHzDcPbPoPgkGP4kM_2LzYz-wdZ4L8SzkAu6uWnQn6fjjYhFj11UcJDvg64osLHeKtVS2PP0VKBE_DRBabylJR3m1BqRqbWvzzY2sjthTsb0Mkk36vPXszWu"/>
+      </div>
+      <div class="flex flex-col flex-grow">
+        <h3 class="font-headline-md text-headline-md text-on-surface mb-1 text-lg">Sea Salt Caramel Brownie</h3>
+        <p class="font-body-md text-body-md text-primary font-medium mb-4">Rp 28.000</p>
+        <div class="mt-auto flex items-center justify-between gap-4">
+          <div class="flex items-center bg-surface-container rounded-xl border border-surface-variant overflow-hidden h-10">
+            <button class="qty-btn w-10 h-full flex items-center justify-center text-primary hover:bg-surface-variant transition-colors" data-action="minus" data-id="2">
+              <span class="material-symbols-outlined text-sm">remove</span>
+            </button>
+            <span class="qty-display w-8 text-center font-body-md text-body-md text-on-surface font-medium" data-id="2">0</span>
+            <button class="qty-btn w-10 h-full flex items-center justify-center text-primary hover:bg-surface-variant transition-colors" data-action="plus" data-id="2">
+              <span class="material-symbols-outlined text-sm">add</span>
+            </button>
+          </div>
+          <button class="add-btn flex-grow bg-primary-container text-on-primary h-10 rounded-xl font-body-md text-body-md font-medium btn-primary flex items-center justify-center gap-2" data-id="2">
+            <span class="material-symbols-outlined text-[18px]">shopping_bag</span>
+            Add
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Card 3 -->
+    <div class="bg-surface-container-lowest rounded-xl p-4 hover-lift flex flex-col h-full border border-surface-container-low reveal" style="transition-delay:0.2s;"
+         data-id="3" data-name="Classic Butter Croissant" data-price="22000">
+      <div class="aspect-square w-full rounded-lg bg-surface-container-low mb-4 overflow-hidden relative">
+        <img alt="Butter Croissant" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8WARmueeAWiAzgds7KOWOG2a_cCbDCcEXP-j4rYSr02EeCc2Z73_6p064FtpYFR77QGNqNYIyBZMWyng0xdiPVxBrY_Soh3-6ksowKj5ZPuG6Hvqh0qOOm0Le5jKqMKvdXQDQFhYAZokui9ZAjh4082Zzbj0g_SXA32FnMRx1WNcxVevWjOAhTV43iz-87Ajmq-8Q9OvKdWHAj2X-pslkPgv5o5ZfwZF0XwfX7f1CeEFD15yCtT-N1BLjEWW4k-zbIwlBQVzRnrSU"/>
+      </div>
+      <div class="flex flex-col flex-grow">
+        <h3 class="font-headline-md text-headline-md text-on-surface mb-1 text-lg">Classic Butter Croissant</h3>
+        <p class="font-body-md text-body-md text-primary font-medium mb-4">Rp 22.000</p>
+        <div class="mt-auto flex items-center justify-between gap-4">
+          <div class="flex items-center bg-surface-container rounded-xl border border-surface-variant overflow-hidden h-10">
+            <button class="qty-btn w-10 h-full flex items-center justify-center text-primary hover:bg-surface-variant transition-colors" data-action="minus" data-id="3">
+              <span class="material-symbols-outlined text-sm">remove</span>
+            </button>
+            <span class="qty-display w-8 text-center font-body-md text-body-md text-on-surface font-medium" data-id="3">0</span>
+            <button class="qty-btn w-10 h-full flex items-center justify-center text-primary hover:bg-surface-variant transition-colors" data-action="plus" data-id="3">
+              <span class="material-symbols-outlined text-sm">add</span>
+            </button>
+          </div>
+          <button class="add-btn flex-grow bg-primary-container text-on-primary h-10 rounded-xl font-body-md text-body-md font-medium btn-primary flex items-center justify-center gap-2" data-id="3">
+            <span class="material-symbols-outlined text-[18px]">shopping_bag</span>
+            Add
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Card 4 -->
+    <div class="bg-surface-container-lowest rounded-xl p-4 hover-lift flex flex-col h-full border border-surface-container-low reveal" style="transition-delay:0.3s;"
+         data-id="4" data-name="Matcha Cookie" data-price="20000">
+      <div class="aspect-square w-full rounded-lg bg-surface-container-low mb-4 overflow-hidden relative flex items-center justify-center">
+        <span class="material-symbols-outlined text-outline/50 text-4xl">bakery_dining</span>
+      </div>
+      <div class="flex flex-col flex-grow">
+        <h3 class="font-headline-md text-headline-md text-on-surface mb-1 text-lg">Matcha Cookie</h3>
+        <p class="font-body-md text-body-md text-primary font-medium mb-4">Rp 20.000</p>
+        <div class="mt-auto flex items-center justify-between gap-4">
+          <div class="flex items-center bg-surface-container rounded-xl border border-surface-variant overflow-hidden h-10">
+            <button class="qty-btn w-10 h-full flex items-center justify-center text-primary hover:bg-surface-variant transition-colors" data-action="minus" data-id="4">
+              <span class="material-symbols-outlined text-sm">remove</span>
+            </button>
+            <span class="qty-display w-8 text-center font-body-md text-body-md text-on-surface font-medium" data-id="4">0</span>
+            <button class="qty-btn w-10 h-full flex items-center justify-center text-primary hover:bg-surface-variant transition-colors" data-action="plus" data-id="4">
+              <span class="material-symbols-outlined text-sm">add</span>
+            </button>
+          </div>
+          <button class="add-btn flex-grow bg-primary-container text-on-primary h-10 rounded-xl font-body-md text-body-md font-medium btn-primary flex items-center justify-center gap-2" data-id="4">
+            <span class="material-symbols-outlined text-[18px]">shopping_bag</span>
+            Add
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Right Pane: Sticky Sidebar -->
+  <div class="w-full lg:w-1/3 lg:sticky lg:top-[100px]">
+    <div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_4px_20px_rgba(15,76,92,0.04)] border border-surface-container-low">
+      <h2 class="font-headline-md text-headline-md text-primary mb-6 flex items-center gap-2">
+        <span class="material-symbols-outlined">receipt_long</span>
+        Order Summary
+      </h2>
+      <!-- Item List -->
+      <div class="space-y-4 mb-6 pb-6 border-b border-surface-variant min-h-[60px]" id="order-items">
+        <p class="font-body-md text-body-md text-on-surface-variant italic text-sm" id="empty-msg">No items yet. Add something!</p>
+      </div>
+      <!-- Forms -->
+      <div class="space-y-4 mb-6">
+        <div>
+          <label class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Pickup Date (Tomorrow onwards)</label>
+          <input class="w-full bg-surface-container-lowest border border-outline-variant text-on-surface rounded-xl px-4 py-2 focus:ring-2 focus:ring-primary focus:border-primary font-body-md outline-none transition-all" type="date" id="pickup-date"/>
+        </div>
+        <div>
+          <label class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Order Notes (Optional)</label>
+          <textarea class="w-full bg-surface-container-lowest border border-outline-variant text-on-surface rounded-xl px-4 py-2 focus:ring-2 focus:ring-primary focus:border-primary font-body-md outline-none transition-all resize-none" placeholder="e.g. Tolong pisahkan kotaknya..." rows="2" id="order-notes"></textarea>
+        </div>
+      </div>
+      <!-- Total -->
+      <div class="flex justify-between items-center mb-6 pt-4 border-t border-surface-variant">
+        <span class="font-headline-md text-headline-md text-on-surface text-lg">Total Estimate</span>
+        <span class="font-headline-md text-headline-md text-primary text-xl" id="order-total">Rp 0</span>
+      </div>
+      <!-- CTA -->
+      <button id="wa-btn" class="w-full bg-secondary text-on-secondary h-12 rounded-xl font-body-lg text-body-lg font-medium hover:opacity-90 active:scale-95 transition-all flex items-center justify-center gap-2 shadow-sm">
+        <svg aria-hidden="true" class="w-5 h-5 fill-current" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>
+        Order via WhatsApp
+      </button>
+      <p class="text-center font-label-sm text-label-sm text-on-surface-variant mt-3">You will complete your order via chat.</p>
+    </div>
+  </div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="mt-auto bg-surface-container-low py-stack-lg border-t border-surface-container text-primary">
+<div class="flex flex-col md:flex-row justify-between items-center max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop gap-stack-md">
+  <div class="font-headline-md text-headline-md text-primary flex items-center gap-2">
+    <img src="luciole_logo_dark_v2.png" alt="Luciole icon" class="h-6 w-6 object-contain inline-block mr-1" />
+    <span>Luciole Cafe</span>
+  </div>
+  <div class="flex flex-wrap justify-center gap-stack-md font-label-sm text-label-sm">
+    <a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">Contact</a>
+    <a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+    <a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">Sustainability</a>
+    <a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">Careers</a>
+  </div>
+  <div class="font-label-sm text-label-sm text-on-surface-variant">© 2024 Luciole Cafe. All rights reserved.</div>
+</div>
+</footer>
+<script>
+    // ─────────────────────────────────────────────
+    // Product catalog
+    // ─────────────────────────────────────────────
+    const products = {
+        1: { name: 'Signature Fudgy Brownie',  price: 25000 },
+        2: { name: 'Sea Salt Caramel Brownie', price: 28000 },
+        3: { name: 'Classic Butter Croissant', price: 22000 },
+        4: { name: 'Matcha Cookie',             price: 20000 },
+    };
+
+    // qty state: id -> qty
+    const state = { 1: 1, 2: 0, 3: 0, 4: 0 };
+    // order: id -> qty added
+    const order = {};
+
+    // ─────────────────────────────────────────────
+    // Hamburger
+    // ─────────────────────────────────────────────
+    const hamburgerBtn  = document.getElementById('hamburger-btn');
+    const mobileMenu    = document.getElementById('mobile-menu');
+    const hamburgerIcon = document.getElementById('hamburger-icon');
+    hamburgerBtn.addEventListener('click', () => {
+        const isOpen = mobileMenu.classList.toggle('open');
+        hamburgerIcon.textContent = isOpen ? 'close' : 'menu';
+        hamburgerBtn.setAttribute('aria-expanded', isOpen);
+    });
+
+    // ─────────────────────────────────────────────
+    // Qty +/- buttons
+    // ─────────────────────────────────────────────
+    document.querySelectorAll('.qty-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const id     = btn.dataset.id;
+            const action = btn.dataset.action;
+            if (action === 'plus')  state[id] = (state[id] || 0) + 1;
+            if (action === 'minus') state[id] = Math.max(0, (state[id] || 0) - 1);
+            document.querySelector(`.qty-display[data-id="${id}"]`).textContent = state[id];
+        });
+    });
+
+    // ─────────────────────────────────────────────
+    // Add to order buttons
+    // ─────────────────────────────────────────────
+    document.querySelectorAll('.add-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const id  = btn.dataset.id;
+            const qty = parseInt(state[id] || 1);
+            if (qty <= 0) return;
+
+            order[id] = (order[id] || 0) + qty;
+            updateOrderSummary();
+
+            // Green flash
+            btn.classList.remove('add-flash');
+            void btn.offsetWidth; // reflow
+            btn.classList.add('add-flash');
+            btn.addEventListener('animationend', () => btn.classList.remove('add-flash'), { once: true });
+        });
+    });
+
+    // ─────────────────────────────────────────────
+    // Order summary renderer
+    // ─────────────────────────────────────────────
+    function formatRp(n) {
+        return 'Rp ' + n.toLocaleString('id-ID');
+    }
+
+    function updateOrderSummary() {
+        const itemsContainer = document.getElementById('order-items');
+        const emptyMsg       = document.getElementById('empty-msg');
+        const totalEl        = document.getElementById('order-total');
+
+        // Clear
+        itemsContainer.innerHTML = '';
+        let total = 0;
+        let hasItems = false;
+
+        Object.entries(order).forEach(([id, qty]) => {
+            if (qty <= 0) return;
+            hasItems = true;
+            const p = products[id];
+            const lineTotal = p.price * qty;
+            total += lineTotal;
+
+            const row = document.createElement('div');
+            row.className = 'order-item flex justify-between items-start font-body-md text-body-md';
+            row.innerHTML = `
+                <div>
+                    <span class="text-on-surface font-medium">${qty}x ${p.name}</span>
+                </div>
+                <span class="text-primary whitespace-nowrap ml-4">${formatRp(lineTotal)}</span>
+            `;
+            itemsContainer.appendChild(row);
+        });
+
+        if (!hasItems) {
+            const empty = document.createElement('p');
+            empty.className = 'font-body-md text-body-md text-on-surface-variant italic text-sm';
+            empty.textContent = 'No items yet. Add something!';
+            itemsContainer.appendChild(empty);
+        }
+
+        totalEl.textContent = formatRp(total);
+    }
+
+    // Initial render
+    updateOrderSummary();
+
+    // ─────────────────────────────────────────────
+    // WhatsApp button
+    // ─────────────────────────────────────────────
+    document.getElementById('wa-btn').addEventListener('click', () => {
+        const hasItems = Object.values(order).some(q => q > 0);
+        if (!hasItems) {
+            alert('Tambahkan item ke pesanan dulu ya! 😊');
+            return;
+        }
+
+        const pickupDate = document.getElementById('pickup-date').value;
+        const notes      = document.getElementById('order-notes').value.trim();
+
+        let message = 'Halo Luciole! Saya mau pre-order:\n\n';
+        let total   = 0;
+
+        Object.entries(order).forEach(([id, qty]) => {
+            if (qty <= 0) return;
+            const p = products[id];
+            message += `• ${qty}x ${p.name} — ${formatRp(p.price * qty)}\n`;
+            total += p.price * qty;
+        });
+
+        message += `\nTotal: ${formatRp(total)}`;
+        if (pickupDate) message += `\nTanggal pickup: ${pickupDate}`;
+        if (notes)      message += `\nCatatan: ${notes}`;
+        message += '\n\nTerima kasih! 🌿';
+
+        const waUrl = `https://wa.me/62?text=${encodeURIComponent(message)}`;
+        window.open(waUrl, '_blank');
+    });
+
+    // ─────────────────────────────────────────────
+    // Nav scroll shadow
+    // ─────────────────────────────────────────────
+    window.addEventListener('scroll', () => {
+        document.getElementById('main-nav').classList.toggle('shadow-sm', window.scrollY > 20);
+    });
+
+    // ─────────────────────────────────────────────
+    // Scroll reveal
+    // ─────────────────────────────────────────────
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+</script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-auth.js";
+  import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
+  const app = initializeApp({
+    apiKey: "AIzaSyDLFK9Xs6eoHhwpR1FGIPd29o-1qJZGRXE",
+    authDomain: "luciolemembership.firebaseapp.com",
+    projectId: "luciolemembership",
+    storageBucket: "luciolemembership.firebasestorage.app",
+    messagingSenderId: "620158100816",
+    appId: "1:620158100816:web:dbb7025e292e7f396af855"
+  });
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  onAuthStateChanged(auth, async (user) => {
+    const btn = document.getElementById('profile-nav-btn');
+    const greeting = document.getElementById('user-greeting');
+    const membershipLink = document.getElementById('membership-nav-link');
+    const membershipLinkMobile = document.getElementById('membership-nav-link-mobile');
+    if (user) {
+      // Ambil nama dari Firestore
+      const snap = await getDoc(doc(db, 'members', user.uid));
+      const nama = snap.exists() && snap.data().nama ? snap.data().nama.split(' ')[0] : 'Profil';
+      if (greeting) greeting.textContent = `Halo, ${nama} 👋`;
+      if (btn) btn.href = 'profile.html';
+      if (membershipLink) membershipLink.href = 'dashboard.html';
+      if (membershipLinkMobile) membershipLinkMobile.href = 'dashboard.html';
+    } else {
+      if (greeting) greeting.textContent = 'Masuk';
+      if (btn) btn.href = 'login.html';
+      if (membershipLink) membershipLink.href = 'membership.html';
+      if (membershipLinkMobile) membershipLinkMobile.href = 'membership.html';
+    }
+  });
+</script>
+</body></html>

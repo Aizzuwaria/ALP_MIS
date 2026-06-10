@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Luciole Cafe - Fresh Flavors</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:ital,wght@0,400;1,400;1,700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#f5faff",
+                        "tertiary-fixed-dim": "#84d0f8",
+                        "surface-container-low": "#e9f5ff",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-container": "#87bbce",
+                        "background": "#f5faff",
+                        "on-secondary-fixed-variant": "#254f3a",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-container": "#70bce4",
+                        "on-surface": "#001e2d",
+                        "on-tertiary-fixed": "#001e2c",
+                        "primary-container": "#0f4c5c",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#004d68",
+                        "primary-fixed-dim": "#9acee1",
+                        "surface-variant": "#c8e7fd",
+                        "surface-container-highest": "#c8e7fd",
+                        "tertiary-fixed": "#c2e8ff",
+                        "primary": "#003441",
+                        "tertiary": "#003347",
+                        "inverse-primary": "#9acee1",
+                        "secondary": "#3d6751",
+                        "error": "#ba1a1a",
+                        "surface-container": "#ddf1ff",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#bfdef4",
+                        "primary-fixed": "#b6ebfe",
+                        "secondary-fixed": "#bfedd1",
+                        "on-surface-variant": "#40484b",
+                        "outline": "#70787c",
+                        "on-secondary-fixed": "#002113",
+                        "on-secondary-container": "#436d57",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-surface": "#143444",
+                        "surface-container-high": "#d1ecff",
+                        "surface": "#f5faff",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#001f28",
+                        "tertiary-container": "#004b66",
+                        "outline-variant": "#c0c8cb",
+                        "error-container": "#ffdad6",
+                        "on-background": "#001e2d",
+                        "secondary-fixed-dim": "#a4d1b6",
+                        "surface-tint": "#306576",
+                        "on-primary-fixed-variant": "#114d5d",
+                        "secondary-container": "#bfedd1",
+                        "inverse-on-surface": "#e3f3ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-desktop": "48px",
+                        "margin-mobile": "16px",
+                        "unit": "8px",
+                        "container-max": "1200px",
+                        "stack-md": "24px",
+                        "stack-sm": "12px",
+                        "stack-lg": "48px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["DM Sans"],
+                        "body-lg": ["DM Sans"],
+                        "tagline-italic": ["Playfair Display"],
+                        "display-lg": ["Quicksand"],
+                        "headline-md": ["Quicksand"],
+                        "display-lg-mobile": ["Quicksand"],
+                        "body-md": ["DM Sans"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "tagline-italic": ["20px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #F8FBF9; }
+        .glass-nav { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+
+        /* ── Hover lift ── */
+        .hover-lift { transition: transform 0.25s cubic-bezier(0.4,0,0.2,1), box-shadow 0.25s cubic-bezier(0.4,0,0.2,1); }
+        .hover-lift:hover { transform: translateY(-6px); box-shadow: 0px 14px 36px rgba(15, 76, 92, 0.13); }
+
+        /* ── Sparkle ── */
+        @keyframes twinkle { 0%, 100% { opacity: 0.3; transform: scale(0.8) rotate(0deg); } 50% { opacity: 1; transform: scale(1.2) rotate(15deg); } }
+
+        /* ── Nav underline slide-in ── */
+        .nav-link { position: relative; }
+        .nav-link::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; background: #003441; border-radius: 2px; transition: width 0.25s cubic-bezier(0.4,0,0.2,1); }
+        .nav-link:hover::after { width: 100%; }
+
+        /* ── Primary button scale ── */
+        .btn-primary { transition: transform 0.2s cubic-bezier(0.4,0,0.2,1), filter 0.2s cubic-bezier(0.4,0,0.2,1); }
+        .btn-primary:hover { transform: scale(1.03); filter: brightness(1.08); }
+
+        /* ── Scroll-reveal ── */
+        .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s cubic-bezier(0.4,0,0.2,1), transform 0.6s cubic-bezier(0.4,0,0.2,1); }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-left { opacity: 0; transform: translateX(-20px); transition: opacity 0.6s cubic-bezier(0.4,0,0.2,1), transform 0.6s cubic-bezier(0.4,0,0.2,1); }
+        .reveal-left.visible { opacity: 1; transform: translateX(0); }
+
+        /* ── Hero load animations ── */
+        @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-anim { animation: fadeSlideUp 0.6s cubic-bezier(0.4,0,0.2,1) both; }
+
+        /* ── Mobile menu ── */
+        #mobile-menu { max-height: 0; overflow: hidden; transition: max-height 0.35s cubic-bezier(0.4,0,0.2,1); }
+        #mobile-menu.open { max-height: 400px; }
+
+        /* ── Explicit font overrides ── */
+        body, p, span, a, button, input, textarea {
+            font-family: 'DM Sans', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6, .font-headline-md, .font-display-lg {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+        }
+        .font-tagline-italic, em, blockquote {
+            font-family: 'Playfair Display', italic;
+        }
+        nav a, nav span, nav button {
+            font-family: 'DM Sans', sans-serif;
+        }
+    </style>
+    <style>
+        /* ── Navbar copied from flavors.html ── */
+        .glass-nav { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .nav-link { position: relative; }
+        .nav-link::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; background: #003441; border-radius: 2px; transition: width 0.25s cubic-bezier(0.4,0,0.2,1); }
+        .nav-link:hover::after { width: 100%; }
+        .btn-primary { transition: transform 0.2s cubic-bezier(0.4,0,0.2,1), filter 0.2s cubic-bezier(0.4,0,0.2,1); }
+        .btn-primary:hover { transform: scale(1.03); filter: brightness(1.08); }
+        #mobile-menu { max-height: 0; overflow: hidden; transition: max-height 0.35s cubic-bezier(0.4,0,0.2,1); }
+        #mobile-menu.open { max-height: 400px; }
+    </style>
+</head>
+<body class="text-on-background font-body-md antialiased overflow-x-hidden">
+
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 glass-nav bg-surface-bright/80 border-b border-surface-variant transition-all duration-300" id="main-nav">
+<div class="flex justify-between items-center max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop h-20">
+  <!-- Logo -->
+  <a class="flex items-center gap-2" href="index.html">
+    <img src="luciole_logo_black.png" alt="Luciole" class="h-8 w-8 object-contain" />
+    <span style="font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 22px; color: #003441; letter-spacing: -0.01em;">Luciole</span>
+  </a>
+  <!-- Desktop links -->
+  <div class="hidden md:flex gap-8 items-center">
+    <a class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md text-body-md nav-link" href="index.html">Home</a>
+    <a class="text-on-surface-variant font-medium font-body-md text-body-md hover:text-primary transition-colors duration-200 nav-link" href="flavors.html">Flavors</a>
+    <a id="membership-nav-link" class="text-on-surface-variant font-medium font-body-md text-body-md hover:text-primary transition-colors duration-200 nav-link" href="membership.html">Membership</a>
+    <a class="text-on-surface-variant font-medium font-body-md text-body-md hover:text-primary transition-colors duration-200 nav-link" href="about.html">About</a>
+  </div>
+  <div class="flex items-center gap-4">
+    <a href="preorder.html" class="bg-primary-container text-on-primary-container px-6 py-2 rounded-[12px] font-label-sm text-label-sm font-semibold hover:bg-primary transition-colors hover:text-on-primary btn-primary hidden md:block">Order Now</a>
+    <!-- Hamburger -->
+    <button id="hamburger-btn" class="text-primary hover:text-secondary transition-colors md:hidden p-2" aria-label="Toggle menu" aria-expanded="false">
+      <span class="material-symbols-outlined" id="hamburger-icon">menu</span>
+    </button>
+    <a href="login.html" id="profile-nav-btn" class="flex items-center gap-2 px-4 py-1.5 border border-primary text-primary rounded-lg font-label-sm text-label-sm hover:bg-primary/5 transition-colors duration-200 hidden md:flex">
+      <span class="material-symbols-outlined" style="font-size:18px;">account_circle</span>
+      <span id="user-greeting">Masuk</span>
+    </a>
+  </div>
+</div>
+<!-- Mobile menu -->
+<div id="mobile-menu" class="md:hidden bg-surface-bright/95 border-t border-surface-variant px-margin-mobile">
+  <div class="flex flex-col gap-4 py-4">
+    <a class="text-primary font-bold font-body-md text-body-md" href="index.html">Home</a>
+    <a class="text-on-surface-variant font-medium font-body-md text-body-md hover:text-primary" href="flavors.html">Flavors</a>
+    <a id="membership-nav-link-mobile" class="text-on-surface-variant font-medium font-body-md text-body-md hover:text-primary" href="membership.html">Membership</a>
+    <a class="text-on-surface-variant font-medium font-body-md text-body-md hover:text-primary" href="about.html">About</a>
+    <a href="preorder.html" class="bg-primary-container text-on-primary-container px-6 py-3 rounded-xl font-label-sm text-label-sm font-semibold text-center btn-primary">Order Now</a>
+  </div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="pt-24 relative z-10">
+<!-- Hero Section -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 md:py-24 relative">
+<div class="absolute inset-0 bg-gradient-to-br from-tertiary-fixed/30 to-secondary-fixed/20 rounded-3xl -z-10 blur-3xl opacity-60"></div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+<div class="space-y-6">
+  <div class="inline-block bg-secondary-fixed px-3 py-1 rounded-full hero-anim" style="animation-delay:0s;">
+    <span class="font-label-sm text-label-sm text-primary flex items-center gap-1">
+      <span class="material-symbols-outlined" style="font-size: 16px;">hotel_class</span> Handcrafted
+    </span>
+  </div>
+  <h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary hero-anim" style="animation-delay:0.15s;">
+    Fresh Flavors,<br/>Every Two Days
+  </h1>
+  <p class="font-tagline-italic text-tagline-italic text-on-surface-variant/80 hero-anim" style="animation-delay:0.3s;">
+    Dessert homemade dari hati untuk kamu.
+  </p>
+  <div class="pt-4 flex gap-4 hero-anim" style="animation-delay:0.45s;">
+    <a href="flavors.html" class="bg-primary-container text-white px-8 py-3 rounded-xl font-body-md text-body-md hover-lift btn-primary">Explore Menu</a>
+  </div>
+</div>
+<div class="relative flex justify-center md:justify-end">
+  <div class="w-72 h-72 md:w-96 md:h-96 rounded-full overflow-hidden shadow-2xl relative z-10 border-8 border-white/50 hero-anim" style="animation-delay:0.2s;">
+    <img alt="Gourmet artisanal ice cream scoop in a modern minimalist setting" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATVZ37Amj7tPTPm58KG4kZVYZrMPxrb3FidHSx3xrutHgpAVRXYglOR-6iadNf6GLy2Qy0kZEgeNEbkArm7mBi6tj5EoO920qhB7lqHb02BMJ1Eqb2P8q7lYROF9g7DSyRogHBlPI--Jsu3T_3Q4ssaaB2ACajc0yy1TpYU9QyTKdm0n-IxT0caEqAd-4qly3sw2PWxuxi2jHS1aN3yBhwiLeA6DaakEtN99Fqu-akLBpQKA_MtHlYyfK9j1cULxonIl7d5aeSrPun"/>
+  </div>
+  <!-- Decorative background circle -->
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 md:w-[450px] md:h-[450px] bg-secondary-fixed-dim/30 rounded-full blur-2xl -z-0"></div>
+</div>
+</div>
+</section>
+<!-- Features Bento Grid -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg relative">
+<div class="text-center mb-12">
+  <h2 class="font-headline-md text-headline-md text-primary mb-4 reveal-left">Why Luciole?</h2>
+  <div class="w-12 h-1 bg-tertiary-fixed-dim mx-auto rounded-full"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+  <!-- Feature 1 -->
+  <div class="bg-[#E0F2EF] rounded-3xl p-8 hover-lift group relative overflow-hidden reveal" style="transition-delay:0s;">
+    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+      <span class="material-symbols-outlined" style="font-size: 80px;">autorenew</span>
+    </div>
+    <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center mb-6 shadow-sm">
+      <span class="material-symbols-outlined text-primary">autorenew</span>
+    </div>
+    <h3 class="font-headline-md text-headline-md text-primary mb-2">Rotating Flavors</h3>
+    <p class="font-body-md text-body-md text-on-surface-variant">Discover new artisanal creations every 48 hours, crafted with seasonal ingredients.</p>
+  </div>
+  <!-- Feature 2 -->
+  <div class="bg-[#E0F2EF] rounded-3xl p-8 hover-lift group relative overflow-hidden reveal" style="transition-delay:0.1s;">
+    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+      <span class="material-symbols-outlined" style="font-size: 80px;">card_membership</span>
+    </div>
+    <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center mb-6 shadow-sm">
+      <span class="material-symbols-outlined text-primary">card_membership</span>
+    </div>
+    <h3 class="font-headline-md text-headline-md text-primary mb-2">Digital Membership</h3>
+    <p class="font-body-md text-body-md text-on-surface-variant">Join our loyalty program for exclusive previews and sweet rewards.</p>
+  </div>
+  <!-- Feature 3 -->
+  <div class="bg-[#E0F2EF] rounded-3xl p-8 hover-lift group relative overflow-hidden reveal" style="transition-delay:0.2s;">
+    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+      <span class="material-symbols-outlined" style="font-size: 80px;">bakery_dining</span>
+    </div>
+    <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center mb-6 shadow-sm">
+      <span class="material-symbols-outlined text-primary">bakery_dining</span>
+    </div>
+    <h3 class="font-headline-md text-headline-md text-primary mb-2">Pre-order Bakery</h3>
+    <p class="font-body-md text-body-md text-on-surface-variant">Secure your favorite pastries before they sell out. Freshly baked daily.</p>
+  </div>
+</div>
+</section>
+<!-- Today's Pick Section -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg">
+<div class="bg-surface-container-low rounded-[2rem] p-8 md:p-12 relative overflow-hidden">
+<div class="absolute -right-20 -bottom-20 text-tertiary-fixed opacity-50 pointer-events-none">
+  <span class="material-symbols-outlined" style="font-size: 300px;">icecream</span>
+</div>
+<div class="relative z-10 flex flex-col md:flex-row items-center gap-12">
+  <div class="w-full md:w-1/2 aspect-square md:aspect-[4/3] rounded-2xl overflow-hidden shadow-lg relative reveal">
+    <img alt="Featured seasonal dessert scoop" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrjykU3Hi6za3z66QiYw0BB7rp5w4K_HuP1ePnpgOoLFaIt8Oo5UmUyQzeAVzS0njuRi6sYgV3_hEgpAO0cpsW3WblnBwCE5vIarT9zbD4Zq_xvd6NYkmomsXN0pydGb6FzhdbZJV0xrkhoJcIa1oOvjA_-VgPNNo5m5t39gW7YNcj_AiaOQGeXXeHsKXkwJK1T3IEA3FOsfB_CLS8YHB4nlDgViA2Rz2mebvOubz2DNPfNCJkouVe5CRJu58l1ANXcAe-nko0Dpom"/>
+    <div class="absolute top-4 left-4 bg-secondary text-white px-3 py-1 rounded-full font-label-sm text-label-sm flex items-center gap-1 shadow-md">
+      <span class="material-symbols-outlined" style="font-size: 14px;">today</span> Today's Pick
+    </div>
+  </div>
+  <div class="w-full md:w-1/2 space-y-6 reveal" style="transition-delay:0.15s;">
+    <h2 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary">Matcha Cloud Dream</h2>
+    <p class="font-body-lg text-body-lg text-on-surface-variant">Experience the delicate balance of premium Uji matcha layered with Madagascar vanilla bean sweet cream. A serene moment in every spoonful.</p>
+    <div class="pt-4">
+      <a href="flavors.html" class="border-2 border-secondary text-secondary px-8 py-3 rounded-xl font-body-md text-body-md hover:bg-secondary hover:text-white transition-colors hover-lift btn-primary inline-flex items-center gap-2">
+        View All Flavors <span class="material-symbols-outlined" style="font-size: 20px;">arrow_forward</span>
+      </a>
+    </div>
+  </div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="mt-24 w-full bg-surface-container-low border-t border-surface-variant">
+<div class="flex flex-col md:flex-row justify-between items-center max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg gap-8">
+<div class="flex flex-col items-center md:items-start gap-4">
+  <img src="luciole_logo_dark_v2.png" alt="Luciole icon" class="h-6 w-6 object-contain inline-block mr-1" />
+  <span>Luciole Cafe</span>
+  <p class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-2">
+    <span class="material-symbols-outlined" style="font-size: 16px;">location_on</span>
+    UC Cornell Walk No. 3, Surabaya
+  </p>
+  <div class="flex gap-4 mt-2">
+    <a aria-label="Instagram" class="text-primary hover:text-secondary transition-colors" href="#">
+      <span class="material-symbols-outlined">photo_camera</span>
+    </a>
+    <a aria-label="TikTok" class="text-primary hover:text-secondary transition-colors" href="#">
+      <span class="material-symbols-outlined">music_note</span>
+    </a>
+  </div>
+</div>
+<div class="flex flex-wrap justify-center gap-6 font-label-sm text-label-sm">
+  <a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">Contact</a>
+  <a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+  <a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">Sustainability</a>
+  <a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">Careers</a>
+</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant text-center md:text-right">
+  © 2024 Luciole Cafe. All rights reserved.
+</div>
+</div>
+</footer>
+<script>
+    // Nav scroll shadow
+    window.addEventListener('scroll', () => {
+        const nav = document.getElementById('main-nav');
+        nav.classList.toggle('shadow-sm', window.scrollY > 20);
+    });
+
+    // Hamburger toggle
+    const hamburgerBtn = document.getElementById('hamburger-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const hamburgerIcon = document.getElementById('hamburger-icon');
+    hamburgerBtn.addEventListener('click', () => {
+        const isOpen = mobileMenu.classList.toggle('open');
+        hamburgerIcon.textContent = isOpen ? 'close' : 'menu';
+        hamburgerBtn.setAttribute('aria-expanded', isOpen);
+    });
+
+    // IntersectionObserver for scroll reveal
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal, .reveal-left').forEach(el => revealObserver.observe(el));
+</script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-auth.js";
+  import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
+  const app = initializeApp({
+    apiKey: "AIzaSyDLFK9Xs6eoHhwpR1FGIPd29o-1qJZGRXE",
+    authDomain: "luciolemembership.firebaseapp.com",
+    projectId: "luciolemembership",
+    storageBucket: "luciolemembership.firebasestorage.app",
+    messagingSenderId: "620158100816",
+    appId: "1:620158100816:web:dbb7025e292e7f396af855"
+  });
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  onAuthStateChanged(auth, async (user) => {
+    const btn = document.getElementById('profile-nav-btn');
+    const greeting = document.getElementById('user-greeting');
+    const membershipLink = document.getElementById('membership-nav-link');
+    const membershipLinkMobile = document.getElementById('membership-nav-link-mobile');
+    if (user) {
+      // Ambil nama dari Firestore
+      const snap = await getDoc(doc(db, 'members', user.uid));
+      const nama = snap.exists() && snap.data().nama ? snap.data().nama.split(' ')[0] : 'Profil';
+      if (greeting) greeting.textContent = `Halo, ${nama} 👋`;
+      if (btn) btn.href = 'profile.html';
+      if (membershipLink) membershipLink.href = 'dashboard.html';
+      if (membershipLinkMobile) membershipLinkMobile.href = 'dashboard.html';
+    } else {
+      if (greeting) greeting.textContent = 'Masuk';
+      if (btn) btn.href = 'login.html';
+      if (membershipLink) membershipLink.href = 'membership.html';
+      if (membershipLinkMobile) membershipLinkMobile.href = 'membership.html';
+    }
+  });
+</script>
+</body></html>
